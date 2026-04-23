@@ -2,7 +2,7 @@ import { splitVideo, getProgress } from "../services/ffmpegService.js";
 import archiver from "archiver";
 import fs from "fs";
 import path from "path";
-import Job from "../models/Job.js";
+import Job from "../models/job.js";
 
 // PROCESS VIDEO
 // export const processVideo = async (req, res) => {
