@@ -1,6 +1,7 @@
 import path from "path";
 import { validateFile } from "../utils/fileValidation.js";
 import { getVideoDuration } from "../services/ffmpegService.js";
+import Job from "../models/Job.js";
 
 export const handleUpload = async (req, res) => {
   try {
@@ -22,10 +23,19 @@ export const handleUpload = async (req, res) => {
       });
     }
 
-    return res.json({
+    // return res.json({
+    //   filePath,
+    //   fileName: path.basename(filePath),
+    //   fileSize: file.size,
+    //   duration,
+    // });
+    const job = await Job.create({
       filePath,
-      fileName: path.basename(filePath),
-      fileSize: file.size,
+      status: "uploaded",
+    });
+
+    return res.json({
+      jobId: job._id,
       duration,
     });
   } catch (error) {

@@ -17,7 +17,7 @@ const UploadPage = () => {
 
         {/* HERO */}
         <div className="text-center mt-10 max-w-2xl">
-          <h1 className="text-4xl md:text-5xl font-bold text-[#326789] leading-tight">
+          <h1 className="text-4xl md:text-4xl font-bold text-[#326789] leading-tight">
             Turn Long Videos into
             <span className="text-[#E65C4F]"> Perfect Clips</span>
           </h1>

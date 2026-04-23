@@ -8,7 +8,7 @@ import {
 const router = express.Router();
 
 router.post("/", processVideo);
-router.get("/progress", getProgressController); 
+router.get("/progress", getProgressController);
 router.get("/download-all", downloadZip);
 
-export default router;
+export default router

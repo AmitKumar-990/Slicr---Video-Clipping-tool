@@ -24,7 +24,7 @@ export const getVideoDuration = (filePath) => {
   });
 };
 
-export const splitVideo = (filePath, clipLength) => {
+export const splitVideo = (filePath, clipLength, job) => {
   return new Promise((resolve, reject) => {
     const outputDir = path.join(process.cwd(), "clips");
 
@@ -32,6 +32,7 @@ export const splitVideo = (filePath, clipLength) => {
       fs.mkdirSync(outputDir);
     }
 
+    // Clear old clips
     fs.readdirSync(outputDir).forEach((file) => {
       fs.unlinkSync(path.join(outputDir, file));
     });
@@ -50,24 +51,31 @@ export const splitVideo = (filePath, clipLength) => {
         "-avoid_negative_ts make_zero",
       ])
       .output(outputPattern)
-      .on("progress", (p) => {
-        currentProgress = Math.min(
-          100,
-          Math.round(p.percent || 0)
-        );
+
+      .on("progress", async (p) => {
+        const percent = Math.round(p.percent || 0);
+
+        if (job) {
+          job.progress = percent;
+          await job.save();
+        }
       })
+
       .on("end", () => {
         currentProgress = 100;
 
         const files = fs.readdirSync(outputDir);
+
         const clips = files.map((file) => `clips/${file}`);
 
         resolve(clips);
       })
+
       .on("error", (err) => {
         console.error("FFmpeg error:", err);
         reject(err);
       })
+
       .run();
   });
 };

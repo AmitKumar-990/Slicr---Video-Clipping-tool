@@ -1,13 +1,14 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import connectDB from "./config/db.js";
 import uploadRoutes from "./routes/uploadRoutes.js";
 import processRoutes from "./routes/processRoutes.js";
 import { cleanupUploads } from "./utils/cleanupUploads.js";
 
-
-
 dotenv.config();
+
+connectDB();
 
 const app = express();
 

@@ -58,7 +58,10 @@ export default function useUpload() {
         },
       });
 
-      setFileMeta(res.data);
+      setFileMeta({
+        jobId: res.data.jobId,
+        duration: res.data.duration,
+      });
       setStatus("success");
     } catch (err) {
       setStatus("error");
