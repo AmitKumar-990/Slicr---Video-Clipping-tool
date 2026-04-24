@@ -1,7 +1,7 @@
 import path from "path";
 import { validateFile } from "../utils/fileValidation.js";
 import { getVideoDuration } from "../services/ffmpegService.js";
-import Job from "../models/Job.js";
+import Job from "../models/job.js";
 
 export const handleUpload = async (req, res) => {
   try {
